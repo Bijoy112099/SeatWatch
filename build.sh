@@ -5,8 +5,8 @@ J="$ANDROID_HOME/platforms/android-35/android.jar"
 mkdir -p classes out
 aapt2 compile --dir res -o res.zip
 aapt2 link -I "$J" --manifest AndroidManifest.xml --java gen -A assets -o base.apk res.zip
-javac -encoding UTF-8 -source 8 -target 8 -classpath "$J" -d classes Main.java Watch.java gen/in/seatwatch/kapali/R.java
-d8 --lib "$J" --min-api 26 --output out classes/in/seatwatch/kapali/*.class
+javac -encoding UTF-8 -source 8 -target 8 -classpath "$J" -d classes Main.java Watch.java gen/in/seatwatch/city/R.java
+d8 --lib "$J" --min-api 26 --output out classes/in/seatwatch/city/*.class
 zip -qj base.apk out/classes.dex
 zipalign -f 4 base.apk aligned.apk
 tmp=$(mktemp -d)
