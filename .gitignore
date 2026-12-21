@@ -1,0 +1,8 @@
+*.p12
+*.keystore
+*.apk*
+*.zip
+classes/
+gen/
+out/
+pass

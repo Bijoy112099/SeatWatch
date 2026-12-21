@@ -1,0 +1,30 @@
+name: Build SeatWatch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test category and show filters
+        run: node test.js
+      - name: Build and verify APK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeatWatch
+          path: SeatWatch.apk
+      - name: Publish standalone APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" SeatWatch.apk --target "$GITHUB_SHA" --title "SeatWatch 1.0 · Build $GITHUB_RUN_NUMBER" --notes "Android 8+. Independently signed per build. Uninstall an older build before switching. SHA-256 $(sha256sum SeatWatch.apk | cut -d' ' -f1)"
