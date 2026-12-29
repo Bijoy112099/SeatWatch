@@ -20,6 +20,12 @@ Public show lists and category labels are read using Android System WebView. The
 
 Checks run every five minutes while open and approximately every 15 minutes in the background, subject to Android power, network and job limits. Scans are sequential. Force-stopping the app interrupts monitoring. Multiple watches use more mobile data.
 
+## Report a problem or contribute
+
+If a watch stays silent, check that notifications are enabled, the watch is active and the selected time and format match the cinema schedule. An unknown status means the app could not confirm availability.
+
+See [Contributing](CONTRIBUTING.md) for a bug report checklist, offline tests and device checks.
+
 ## Build
 
 Run node test.js and bash build.sh with Android SDK 35, build tools 35.0.0, ANDROID_HOME set and JDK 17 or newer. GitHub Actions checks the filters, verifies the signature and publishes a release per main build. Keys are ephemeral. Switching between builds with the same package may require uninstalling, which erases local watches. This project is unaffiliated with BookMyShow.
