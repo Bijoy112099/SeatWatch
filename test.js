@@ -40,5 +40,24 @@ async function scan(query={},date='Sun 27 Dec',popup=tip,now=0){
  assert.equal((await scan({},undefined,'')).results[0].categories.length,0);
  assert.equal((await scan({},undefined,tip.replace('Available','Unavailable'))).results[0].categories.length,2);
  assert.equal((await scan({},undefined,tip,list[1].start)).results.length,0);
- console.log('20 show and category checks passed');
+ // A missing category and a confirmed sellout have different alert behavior.
+ for (const [status,expected] of [
+   ['Few seats left',true], ['FAST FILLING',true],
+   ['House Full',false], ['Housefull',false],
+   ['Unavailable',undefined], ['Previously available',undefined],
+   ['Sales paused',undefined]
+ ]) {
+   const popup='\nRs. 1,200.00\nBALCONY\n'+status;
+   const {results}=await scan({id:list[1].id},undefined,popup);
+   const seats=results[0].categories;
+   assert.equal(seats.length,expected===undefined?0:1,status);
+   if (expected!==undefined) {
+     assert.equal(seats[0].name,'BALCONY');
+     assert.equal(seats[0].open,expected,status);
+   }
+ }
+ const beforeStart=await scan({id:list[1].id},undefined,tip,list[1].start-1);
+ assert.equal(beforeStart.results.length,1);
+ assert.equal((await scan({id:list[1].id},undefined,tip,list[1].start)).results.length,0);
+ console.log('Show and category checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
